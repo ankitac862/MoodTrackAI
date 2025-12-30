@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoodTrack AI - Emotion Detection Journal</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧠 MoodTrack AI</h1>
+            <p class="subtitle">Emotion Detection Journal</p>
+        </header>
+
+        <!-- Main Journal Entry Section -->
+        <section class="card">
+            <h2>Write Journal Entry</h2>
+            <textarea 
+                id="text" 
+                placeholder="Write your thoughts here... How are you feeling today?"
+                rows="8"
+            ></textarea>
+            
+            <div class="controls">
+                <div class="mode-selector">
+                    <label for="mode">AI Detection Mode:</label>
+                    <select id="mode">
+                        <option value="rule_based">Rule-Based (Fast)</option>
+                        <option value="huggingface">Hugging Face (Advanced)</option>
+                    </select>
+                </div>
+                <button onclick="analyzeAndSave()" class="btn-primary">
+                    Analyze & Save
+                </button>
+            </div>
+
+            <!-- Result Display -->
+            <div id="result" class="result hidden">
+                <h3>Analysis Result</h3>
+                <div class="result-content">
+                    <div class="emotion-display">
+                        <span class="emotion-label" id="emotion-label">-</span>
+                        <span class="emotion-score" id="emotion-score">-</span>
+                    </div>
+                    <div class="tags-display">
+                        <strong>Tags:</strong>
+                        <div id="tags-list" class="tags-list"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Entries Section -->
+        <section class="card">
+            <div class="section-header">
+                <h2>Recent Entries</h2>
+                <button onclick="loadRecent()" class="btn-secondary">Refresh</button>
+            </div>
+            <div id="recent-entries" class="entries-list">
+                <p class="placeholder">Click refresh to load recent entries...</p>
+            </div>
+        </section>
+
+        <!-- Stats Summary Section -->
+        <section class="card">
+            <div class="section-header">
+                <h2>Statistics Summary</h2>
+                <button onclick="loadStats()" class="btn-secondary">Refresh</button>
+            </div>
+            <div id="stats-summary" class="stats-display">
+                <p class="placeholder">Click refresh to load statistics...</p>
+            </div>
+        </section>
+
+        <footer>
+            <p>MoodTrack AI v1.0.0 | <a href="/" target="_blank">API Docs</a></p>
+        </footer>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
+
